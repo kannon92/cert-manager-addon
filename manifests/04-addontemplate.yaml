@@ -67,16 +67,17 @@ spec:
             sourceNamespace: openshift-marketplace
             installPlanApproval: Automatic
 
-      manifestConfigs:
-        - resourceIdentifier:
-            group: operators.coreos.com
-            resource: subscriptions
-            name: openshift-cert-manager-operator
-            namespace: open-cluster-management-agent-addon
-          feedbackRules:
-            - type: JSONPaths
-              jsonPaths:
-                - name: installedCSV
-                  path: .status.installedCSV
-                - name: state
-                  path: .status.state
+    # manifestConfigs is a sibling of workload in the AddOnTemplate API.
+    manifestConfigs:
+      - resourceIdentifier:
+          group: operators.coreos.com
+          resource: subscriptions
+          name: openshift-cert-manager-operator
+          namespace: open-cluster-management-agent-addon
+        feedbackRules:
+          - type: JSONPaths
+            jsonPaths:
+              - name: installedCSV
+                path: .status.installedCSV
+              - name: state
+                path: .status.state

@@ -4,11 +4,14 @@ on:
   pull_request:
     paths:
       - 'manifests/**'
+      - 'tests/**'
       - '.github/workflows/manifest-lint.yml'
   push:
     branches: [main]
     paths:
       - 'manifests/**'
+      - 'tests/**'
+      - '.github/workflows/manifest-lint.yml'
 
 jobs:
   yaml-lint:
@@ -39,6 +42,9 @@ jobs:
 
       - name: Install PyYAML
         run: pip install pyyaml
+
+      - name: Check AddOnTemplate feedback structure
+        run: python3 -m unittest discover -s tests -v
 
       - name: Validate all manifests (YAML syntax)
         run: |

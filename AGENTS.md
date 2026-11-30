@@ -23,10 +23,18 @@ This repository contains RHACM add-on manifests for deploying the OpenShift cert
 
 ### `.github/workflows/manifest-lint.yml`
 
-Runs on every PR that touches `manifests/` and on push to `main`:
+Runs on PRs and pushes to `main` that touch `manifests/`, `tests/`, or the workflow itself:
 
 - **yaml-lint:** `yamllint -d relaxed` on all YAML manifests
-- **kube-validate:** `kubectl apply --dry-run=client` for core K8s resources (Namespace, Placement); YAML syntax validation for CRD-dependent resources (AddOnTemplate, ClusterManagementAddOn)
+- **kube-validate:** `kubectl apply --dry-run=client` for the Namespace; YAML syntax validation for CRD-dependent resources; offline regression tests for AddOnTemplate feedback structure and the Subscription feedback target
+
+Run the regression tests locally with Python 3 and PyYAML:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+These targeted tests catch incorrect `manifestConfigs` nesting but do not replace server-side validation against the installed ACM CRDs.
 
 ## Contributing
 
